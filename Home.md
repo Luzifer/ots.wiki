@@ -18,6 +18,15 @@ $ CGO_ENABLED=0 make build-local  # Statically linked
 
 To run the binary you for example could use a systemd service unit combined with an environment file:
 
+```console
+# exa --tree /tmp/ots
+/etc/ots
+├── assets
+│  └── applogo.png
+├── customize.yaml
+└── env
+```
+
 ```env
 # cat /etc/ots/env
 CUSTOMIZE=/etc/ots/customize.yaml                              # Optional, see "Customization" in README
@@ -31,7 +40,8 @@ STORAGE_TYPE=redis                                             # "mem" or "redis
 # cat /etc/ots/customize.yaml
 ---
 
-appTitle: '...'
+appLogo: 'applogo.png'
+overlayFSPath: /etc/ots/assets
 
 # See "Customization" in README for all options
 
@@ -39,6 +49,7 @@ appTitle: '...'
 ```
 
 ```service
+# cat /etc/systemd/system/ots.service
 [Unit]
 Description=One-Time-Secret Service
 After=network-online.target
