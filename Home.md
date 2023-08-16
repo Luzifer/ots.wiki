@@ -19,7 +19,7 @@ $ CGO_ENABLED=0 make build-local  # Statically linked
 To run the binary you for example could use a systemd service unit combined with an environment file:
 
 ```console
-# exa --tree /tmp/ots
+# exa --tree /etc/ots
 /etc/ots
 ├── assets
 │  └── applogo.png
