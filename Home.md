@@ -30,7 +30,7 @@ To run the binary you for example could use a systemd service unit combined with
 ```env
 # cat /etc/ots/env
 CUSTOMIZE=/etc/ots/customize.yaml                              # Optional, see "Customization" in README
-LISTEM=127.0.0.1:3000                                          # Port 3000 only on localhost
+LISTEN=127.0.0.1:3000                                          # Port 3000 only on localhost
 REDIS_URL=redis://default:mypasswordissecure@127.0.0.1:6379/0  # See README for details
 SECRET_EXPIRY=604800                                           # 168h = 1w
 STORAGE_TYPE=redis                                             # "mem" or "redis" (See README)
