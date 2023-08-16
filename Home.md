@@ -19,13 +19,23 @@ $ CGO_ENABLED=0 make build-local  # Statically linked
 To run the binary you for example could use a systemd service unit combined with an environment file:
 
 ```env
-# $ ls -l /etc/ots/env
-# -rw------- 1 root root 244 Aug 16  2023 /etc/ots/env
-# $ cat /etc/ots/env
+# cat /etc/ots/env
+CUSTOMIZE=/etc/ots/customize.yaml                              # Optional, see "Customization" in README
 LISTEM=127.0.0.1:3000                                          # Port 3000 only on localhost
 REDIS_URL=redis://default:mypasswordissecure@127.0.0.1:6379/0  # See README for details
 SECRET_EXPIRY=604800                                           # 168h = 1w
 STORAGE_TYPE=redis                                             # "mem" or "redis" (See README)
+```
+
+```yaml
+# cat /etc/ots/customize.yaml
+---
+
+appTitle: '...'
+
+# See "Customization" in README for all options
+
+...
 ```
 
 ```service
