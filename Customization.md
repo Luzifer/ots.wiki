@@ -74,6 +74,17 @@ disableFileAttachment: false
 # limit the size of data someone can send you limit the maximum body
 # size of the request in the proxy in front of OTS.
 maxAttachmentSizeTotal: 0
+
+# Set a maximum size for secrets in total. Secrets bigger than this
+# will be rejected by the server and not stored.
+#
+# When setting this keep in mind the attachments (which maximum size
+# you've configured above) are base64 encoded and will grow approx
+# to 4/3 of their former size. Afterwards they are combined with the
+# secret and again base64 encoded (meaning another size increase).
+# Given an attachment size of 64MiB and the formula `64*(4/3)*(4/3)`
+# this would mean the secret could grow to ~120MiB in total size.
+maxSecretSize: 0
 ```
 
 To override the styling of the application have a look at the [`src/style.scss`](https://github.com/Luzifer/ots/blob/master/src/style.scss) file how the theme of the application is built and present the compiled `app.css` in the `overlayFSPath`.
