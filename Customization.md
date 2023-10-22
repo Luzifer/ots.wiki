@@ -85,6 +85,16 @@ maxAttachmentSizeTotal: 0
 # Given an attachment size of 64MiB and the formula `64*(4/3)*(4/3)`
 # this would mean the secret could grow to ~120MiB in total size.
 maxSecretSize: 0
+
+# Allow access to /metrics endpoint for Prometheus metrics collection.
+# Specify subnets to allow access from: Default is an empty list which
+# denies all access to the metrics endpoint. When specifying a single
+# IP you need to specify it in subnet notation: `127.0.0.1/32`
+#
+# To allow access from all sources (and then limit the endpoint in the
+# proxy / ingress for security reason) use this list:
+#metricsAllowedSubnets: ['0.0.0.0/0', '::/0']
+metricsAllowedSubnets: [] # Default: Deny all
 ```
 
 To override the styling of the application have a look at the [`src/style.scss`](https://github.com/Luzifer/ots/blob/master/src/style.scss) file how the theme of the application is built and present the compiled `app.css` in the `overlayFSPath`.
