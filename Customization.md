@@ -84,7 +84,10 @@ maxAttachmentSizeTotal: 0
 # secret and again base64 encoded (meaning another size increase).
 # Given an attachment size of 64MiB and the formula `64*(4/3)*(4/3)`
 # this would mean the secret could grow to ~120MiB in total size.
-maxSecretSize: 0
+#
+# The internal default uses the 64MiB max attachment size set by the
+# frontend, increased by 1MiB and multiplied for base64 encoding:
+maxSecretSize: 121168782 # 65 * 1024 * 1024 * (16 / 9) = 115.6MiB
 
 # Allow access to /metrics endpoint for Prometheus metrics collection.
 # Specify subnets to allow access from: Default is an empty list which
