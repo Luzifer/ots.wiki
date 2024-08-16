@@ -23,8 +23,7 @@ disableExpiryOverride: false
 #
 # If you are enabling this option and are a business using OTS please
 # consider supporting the development of OTS. Have a look at the main
-# repository page for options. If you want an invoice for the support
-# consider this Ko-fi shop item: https://ko-fi.com/s/47a6211469
+# repository page for options.
 disablePoweredBy: false
 
 # Disable the button to display and the generation of the QR-Code
