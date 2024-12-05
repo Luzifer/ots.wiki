@@ -6,6 +6,11 @@ In order to be adjustable to your needs there are some ways to customize your OT
 # is a height of 30px.
 appIcon: ''
 
+# Alternative icon for the dark-themed frontend to the `appIcon`. If
+# not set it will fall back to the `appIcon` (and therefore to the
+# FontAwesome icon when that one is also unset).
+appIconDark: ''
+
 # Override the app-title, if unset or empty the default app-title
 # "OTS - One Time Secrets" will be used
 appTitle: ''
