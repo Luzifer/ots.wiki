@@ -103,6 +103,10 @@ maxSecretSize: 121168782 # 65 * 1024 * 1024 * (16 / 9) = 115.6MiB
 # denies all access to the metrics endpoint. When specifying a single
 # IP you need to specify it in subnet notation: `127.0.0.1/32`
 #
+# When OTS runs behind a reverse proxy / ingress, this check sees the
+# proxy / ingress address as the client address. Do not allow proxy or
+# ingress subnets unless /metrics is restricted there.
+#
 # To allow access from all sources (and then limit the endpoint in the
 # proxy / ingress for security reason) use this list:
 #metricsAllowedSubnets: ['0.0.0.0/0', '::/0']
